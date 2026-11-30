@@ -1,6 +1,6 @@
 <?php
 
-ini_set('display_errors', 1);
+ini_set('display_errors', 0);
 error_reporting(E_ALL);
 
 header('Content-Type: application/json');
@@ -16,9 +16,9 @@ $conn = new mysqli(
 );
 
 if ($conn->connect_error) {
-    die(json_encode([
-        "error" => $conn->connect_error
-    ]));
+    error_log($conn->connect_error);
+    http_response_code(500);
+    die(json_encode(["error" => "Erro interno"]));
 }
 
 $allowedColumns = [
