@@ -33,24 +33,35 @@
 
   const validate = () => {
     const invalid = [];
+    let msg = 'Falta preencher os campos obrigatórios (*).';
+
     if (!form.elements.confirmo.checked) invalid.push(form.querySelector('[data-q="confirmo"]'));
+
     if (!form.querySelector('input[name="cursos[]"]:checked')) {
       const q = form.querySelector('[data-q="cursos"]');
       q.querySelector('.q-error').hidden = false;
       invalid.push(q);
     }
+
+    // idade: só números inteiros (alguns browsers deixam escrever letras e devolvem vazio)
+    const idade = form.elements.idade;
+    if (idade.validity.badInput || (idade.value !== '' && !/^\d{1,3}$/.test(idade.value))) {
+      invalid.push(idade.closest('.q'));
+      msg = 'A idade deve ser apenas um número.';
+    }
+
     invalid.forEach((q) => q.classList.add('invalid'));
-    return invalid;
+    return { invalid, msg };
   };
 
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     clearErrors();
 
-    const invalid = validate();
+    const { invalid, msg } = validate();
     if (invalid.length) {
       invalid[0].scrollIntoView({ behavior: 'smooth', block: 'center' });
-      showStatus('Falta preencher os campos obrigatórios (*).');
+      showStatus(msg);
       return;
     }
 
