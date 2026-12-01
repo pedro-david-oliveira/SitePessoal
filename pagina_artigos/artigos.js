@@ -1,7 +1,7 @@
 let articles = [];
-let visibleCount = 3;
+let visibleCount = 4;
 
-fetch(`artigos.json?v=4`)
+fetch(`artigos.json?v=5`)
   .then(res => res.json())
   .then(data => {
     articles = data;
