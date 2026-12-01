@@ -242,3 +242,22 @@ textarea.field {
         padding: 1.2rem 1.1rem;
     }
 }
+
+/* Limpar seleção (perguntas de escolha única) */
+.q-clear {
+    margin-top: .6rem;
+    padding: .3rem .1rem;
+    background: none;
+    border: 0;
+    color: var(--muted);
+    font: inherit;
+    font-size: .88rem;
+    cursor: pointer;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    transition: color .2s;
+}
+
+.q-clear:hover {
+    color: var(--text-strong);
+}

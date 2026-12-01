@@ -1,10 +1,17 @@
 <?php
 declare(strict_types=1);
 
+/*
+ * Recebe as respostas do questionário, guarda-as em CSV e envia um email.
+ *
+ * O CSV fica FORA do public_html (por defeito em /home/<utilizador>/dados_formulario/),
+ * por isso não é acessível pelo browser e não entra no repositório open source.
+ */
+
 // ---------------------------------------------------------------- CONFIGURAÇÃO
 const EMAIL_DESTINO = 'contacto@pedro-oliveira.dev';
-const EMAIL_ORIGEM  = 'contacto@pedro-oliveira.dev';   
-const MAX_POR_HORA  = 8;                            
+const EMAIL_ORIGEM  = 'contacto@pedro-oliveira.dev';   // deve ser um endereço do próprio domínio
+const MAX_POR_HORA  = 8;                               // envios por IP por hora (anti-spam)
 
 // public_html/formulario -> sobe 2 níveis -> /home/<utilizador>
 $PASTA_DADOS = dirname(__DIR__, 2) . '/dados_formulario';
@@ -13,7 +20,7 @@ const CURSOS = [
     'Curso de Programação Lua',
     'Curso de Programação C# Completo',
     'Engenharia Informática',
-    'Curso de Física',   
+    // 'Curso de Física',   // descomentar (e adicionar no index.html) se quiser incluir
 ];
 const PERFIS = [
     'Estudante (Abaixo do ensino superior)',
@@ -33,7 +40,7 @@ const ENCONTROU = [
 ];
 const DISCORD = ['Sim', 'Não'];
 
-// Mesmas colunas (e ordem) do CSV exportado do Google Forms, eventualmente eliminar tb
+// Mesmas colunas (e ordem) do CSV exportado do Google Forms
 const COLUNAS = [
     'Carimbo de data/hora',
     'Em qual curso(s) você está inscrito? ',
@@ -158,6 +165,9 @@ if (isset($_POST['idade']) && $_POST['idade'] !== '') {
 }
 
 $perfil = varias($_POST['perfil'] ?? null, PERFIS);
+if (count($perfil) > 1 && in_array('Outro', $perfil, true)) {
+    $perfil = ['Outro'];                             // "Outro" não combina com as restantes opções
+}
 $outroPerfil = texto($_POST['perfil_outro'] ?? '', 200);
 if (in_array('Outro', $perfil, true) && $outroPerfil !== '') {
     $perfil = array_map(fn($p) => $p === 'Outro' ? $outroPerfil : $p, $perfil);
@@ -207,11 +217,11 @@ flock($fh, LOCK_EX);
 
 $tamanho = (int) (fstat($fh)['size'] ?? 0);
 if ($tamanho === 0) {
-    fwrite($fh, "\xEF\xBB\xBF");                    
+    fwrite($fh, "\xEF\xBB\xBF");                    // BOM para o Excel abrir bem os acentos
     fputcsv($fh, COLUNAS, ',', '"', '');
 } else {
     fseek($fh, -1, SEEK_END);
-    if (fread($fh, 1) !== "\n") {                   
+    if (fread($fh, 1) !== "\n") {                    // garante que a nova linha começa numa linha nova
         fwrite($fh, "\n");
     }
 }

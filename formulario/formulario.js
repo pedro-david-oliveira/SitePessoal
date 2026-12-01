@@ -17,8 +17,45 @@
       if (!opt.checked) field.value = '';
     });
   };
-  form.addEventListener('change', syncOthers);
+  /* "Outro" nas caixas de seleção é exclusivo: não combina com as restantes opções */
+  const exclusiveOther = (t) => {
+    if (t.type !== 'checkbox' || !t.checked) return;
+    const group = [...form.querySelectorAll('input[type="checkbox"]')].filter((c) => c.name === t.name);
+    const other = group.find((c) => c.dataset.other);
+    if (!other) return;
+    group.forEach((c) => {
+      if (t === other ? c !== other : c === other) c.checked = false;
+    });
+  };
+
+  /* Botão "Limpar seleção" nas perguntas de escolha única (radio) */
+  const radioGroups = [...form.querySelectorAll('.q')].filter((q) => q.querySelector('input[type="radio"]'));
+  const syncClear = () => {
+    radioGroups.forEach((q) => {
+      q.querySelector('.q-clear').hidden = !q.querySelector('input[type="radio"]:checked');
+    });
+  };
+  radioGroups.forEach((q) => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'q-clear';
+    btn.textContent = 'Limpar seleção';
+    btn.hidden = true;
+    btn.addEventListener('click', () => {
+      q.querySelectorAll('input[type="radio"]').forEach((r) => { r.checked = false; });
+      syncOthers();
+      syncClear();
+    });
+    q.appendChild(btn);
+  });
+
+  form.addEventListener('change', (e) => {
+    exclusiveOther(e.target);
+    syncOthers();
+    syncClear();
+  });
   syncOthers();
+  syncClear();
 
   const showStatus = (msg) => {
     status.textContent = msg;
