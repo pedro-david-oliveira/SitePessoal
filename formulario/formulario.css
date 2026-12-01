@@ -1,0 +1,244 @@
+/* Estilos específicos do formulário. Herda variáveis e base de ../style.css */
+
+.form-page {
+    padding-top: calc(var(--header-h) + 3rem);
+    padding-bottom: 5rem;
+}
+
+.form-wrap {
+    width: min(760px, 92%);
+    margin-inline: auto;
+}
+
+.form-intro {
+    text-align: center;
+    margin-bottom: 2.2rem;
+}
+
+.form-intro h1 {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 5vw, 2.8rem);
+    font-weight: 600;
+    letter-spacing: -.02em;
+    line-height: 1.15;
+    color: var(--text-strong);
+    margin-bottom: 1rem;
+}
+
+.form-intro p {
+    color: var(--muted);
+    max-width: 640px;
+    margin: .5rem auto 0;
+}
+
+.form-intro p strong {
+    color: var(--text);
+}
+
+/* Bloco de pergunta */
+.q {
+    min-width: 0;
+    margin-bottom: 1.1rem;
+    padding: 1.5rem 1.6rem;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    transition: border-color .3s, background .3s;
+}
+
+.q:focus-within {
+    border-color: rgba(110, 168, 254, .4);
+    background: var(--panel-hover);
+}
+
+.q--confirm {
+    border-color: rgba(110, 168, 254, .3);
+}
+
+.q.invalid {
+    border-color: rgba(255, 120, 120, .65);
+}
+
+.q-label {
+    display: block;
+    margin-bottom: .9rem;
+    font-weight: 600;
+    font-size: 1.02rem;
+    line-height: 1.5;
+    color: var(--text-strong);
+}
+
+.q--confirm .opt {
+    margin: 0;
+}
+
+.req {
+    color: #ff8a8a;
+}
+
+.q-error {
+    margin-top: .6rem;
+    font-size: .88rem;
+    color: #ff8a8a;
+}
+
+/* Opções (checkbox / radio) */
+.opt {
+    display: flex;
+    align-items: center;
+    gap: .8rem;
+    padding: .55rem .7rem;
+    margin-inline: -.7rem;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: background .2s;
+}
+
+.opt:hover {
+    background: rgba(255, 255, 255, .05);
+}
+
+.opt input {
+    -webkit-appearance: none;
+    appearance: none;
+    flex: none;
+    display: grid;
+    place-content: center;
+    width: 20px;
+    height: 20px;
+    margin: 0;
+    background: transparent;
+    border: 2px solid var(--border-strong);
+    cursor: pointer;
+    transition: background .2s, border-color .2s;
+}
+
+.opt input[type="checkbox"] {
+    border-radius: 6px;
+}
+
+.opt input[type="radio"] {
+    border-radius: 50%;
+}
+
+.opt input:checked {
+    background: var(--grad);
+    border-color: transparent;
+}
+
+.opt input[type="checkbox"]:checked::after {
+    content: "";
+    width: 10px;
+    height: 5px;
+    border-left: 2px solid #fff;
+    border-bottom: 2px solid #fff;
+    transform: rotate(-45deg) translate(1px, -1px);
+}
+
+.opt input[type="radio"]:checked::after {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #fff;
+}
+
+.opt span {
+    line-height: 1.5;
+}
+
+.opt a {
+    color: var(--accent);
+}
+
+/* Campos de texto */
+.field {
+    display: block;
+    width: 100%;
+    padding: .8rem 1rem;
+    font: inherit;
+    color: var(--text-strong);
+    background: rgba(255, 255, 255, .04);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    transition: border-color .2s, box-shadow .2s, background .2s;
+}
+
+.field::placeholder {
+    color: var(--muted);
+    opacity: .7;
+}
+
+.field:focus {
+    outline: none;
+    border-color: var(--accent);
+    background: rgba(255, 255, 255, .06);
+    box-shadow: 0 0 0 3px rgba(110, 168, 254, .18);
+}
+
+textarea.field {
+    min-height: 110px;
+    resize: vertical;
+}
+
+.other-field {
+    width: calc(100% - 1.9rem);
+    margin: .3rem 0 .2rem 1.9rem;
+}
+
+/* Honeypot fora do ecrã */
+.hp {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+}
+
+/* Envio */
+.form-actions {
+    display: flex;
+    justify-content: center;
+    margin-top: 1.8rem;
+}
+
+.btn-primary[disabled] {
+    opacity: .6;
+    cursor: wait;
+    transform: none;
+}
+
+.form-status {
+    margin-top: 1.2rem;
+    text-align: center;
+    font-weight: 600;
+    color: #ff8a8a;
+}
+
+.form-success {
+    padding: 3rem 2rem;
+    text-align: center;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+}
+
+.form-success h2 {
+    font-family: var(--font-display);
+    font-size: clamp(1.7rem, 4vw, 2.2rem);
+    color: var(--text-strong);
+    margin-bottom: .8rem;
+}
+
+.form-success p {
+    color: var(--muted);
+    margin-bottom: 1.8rem;
+}
+
+@media (max-width: 520px) {
+    .q {
+        padding: 1.2rem 1.1rem;
+    }
+}

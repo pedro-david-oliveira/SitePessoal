@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#070a12">
+    <meta name="description" content="Questionário dos cursos de Pedro Oliveira. Ajude a melhorar os conteúdos.">
+
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="pt_PT">
+    <meta property="og:title" content="Questionário dos cursos - Pedro Oliveira">
+    <meta property="og:description" content="Ajude a melhorar os conteúdos com algumas informações simples.">
+    <meta property="og:site_name" content="Pedro Oliveira - Portefólio Profissional">
+    <meta name="twitter:card" content="summary">
+
+    <title>Questionário dos cursos | Pedro Oliveira</title>
+
+    <script>document.documentElement.classList.add('js');</script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="../style.css?v=2">
+    <link rel="stylesheet" href="formulario.css?v=1">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-9H047FNG0F"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+        gtag('config', 'G-9H047FNG0F');
+    </script>
+    <script defer src="../script.js?v=2"></script>
+    <script defer src="formulario.js?v=1"></script>
+</head>
+
+<body id="top">
+
+    <a href="#main" class="skip-link">Saltar para o conteúdo</a>
+    <div class="bg-glow" aria-hidden="true"></div>
+
+    <header class="header header--collapsible">
+        <div class="container nav-wrapper">
+            <a href="../#top" class="brand" aria-label="Pedro Oliveira — início">
+                <span class="brand-name">Pedro Oliveira</span>
+            </a>
+
+            <button class="nav-toggle" type="button" aria-label="Abrir menu" aria-expanded="false"
+                aria-controls="menu">
+                <span></span><span></span><span></span>
+            </button>
+
+            <nav class="nav-menu" id="menu" aria-label="Navegação principal">
+                <a href="../#sobre">Sobre</a>
+                <a href="../#cursos">Cursos</a>
+                <a href="../#projetos">Projetos</a>
+                <a href="../pagina_artigos/artigos.html">Artigos</a>
+                <a href="../#contacto">Contacto</a>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main" class="form-page">
+        <div class="form-wrap">
+
+            <div class="form-intro">
+                <span class="eyebrow">Questionário</span>
+                <h1>Questionário - Curso</h1>
+                <p>Ajude a melhorar os conteúdos com algumas informações simples. Ao responder ao questionário você
+                    consente com o uso das respostas para análise e divulgação (exceto nome e idade).</p>
+                <p>O questionário deve ser respondido após a conclusão de algumas aulas.</p>
+                <p><strong>Você não é obrigado a responder a todas as perguntas, nem ao próprio formulário.</strong></p>
+            </div>
+
+            <form id="formulario" action="submit.php" method="post" novalidate>
+
+                <!-- Armadilha para bots: deve ficar vazio e espero que funcione honestamente -->
+                <div class="hp" aria-hidden="true">
+                    <label>Não preencher <input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+                </div>
+
+                <!-- Confirmação -->
+                <div class="q q--confirm" data-q="confirmo">
+                    <label class="opt">
+                        <input type="checkbox" name="confirmo" value="1" required>
+                        <span>Confirmo que estou inscrito num curso pago presente em
+                            <!-- TODO: colocar aqui o link para onde deve redirecionar -->
+                            <a href="#" target="_blank" rel="noopener noreferrer">Udemy</a>
+                            <span class="req" aria-hidden="true">*</span></span>
+                    </label>
+                </div>
+
+                <!-- 1. Cursos -->
+                <div class="q" data-q="cursos" role="group" aria-labelledby="l-cursos">
+                    <p class="q-label" id="l-cursos">Em qual curso(s) você está inscrito? <span class="req" aria-hidden="true">*</span></p>
+                    <label class="opt"><input type="checkbox" name="cursos[]" value="Curso de Programação Lua"><span>Curso de Programação Lua</span></label>
+                    <label class="opt"><input type="checkbox" name="cursos[]" value="Curso de Programação C# Completo"><span>Curso de Programação C# Completo</span></label>
+                    <label class="opt"><input type="checkbox" name="cursos[]" value="Engenharia Informática"><span>Engenharia Informática</span></label>
+                    <label class="opt"><input type="checkbox" name="cursos[]" value="Curso de Física"><span>Curso de Física</span></label>
+                    <p class="q-error" hidden>Escolha pelo menos um curso.</p>
+                </div>
+
+                <!-- 2. Nome -->
+                <div class="q">
+                    <label class="q-label" for="nome">Qual o seu nome? (Deve comparecer com o da Udemy)</label>
+                    <input class="field" type="text" id="nome" name="nome" maxlength="100" autocomplete="name" placeholder="Resposta curta">
+                </div>
+
+                <!-- 3. Idade -->
+                <div class="q">
+                    <label class="q-label" for="idade">Qual a sua idade: (Inserir apenas número)</label>
+                    <input class="field" type="number" id="idade" name="idade" min="1" max="120" inputmode="numeric" placeholder="Resposta curta">
+                </div>
+
+                <!-- 4. Objetivo -->
+                <div class="q">
+                    <label class="q-label" for="objetivo">Qual o seu objetivo com o curso?</label>
+                    <textarea class="field" id="objetivo" name="objetivo" maxlength="2000" placeholder="Resposta longa"></textarea>
+                </div>
+
+                <!-- 5. Motivo da compra -->
+                <div class="q">
+                    <label class="q-label" for="motivo">O que lhe fez comprar este curso e não outra opção?</label>
+                    <textarea class="field" id="motivo" name="motivo" maxlength="2000" placeholder="Resposta longa"></textarea>
+                </div>
+
+                <!-- 6. Perfil -->
+                <div class="q" role="group" aria-labelledby="l-perfil">
+                    <p class="q-label" id="l-perfil">Você é:</p>
+                    <label class="opt"><input type="checkbox" name="perfil[]" value="Estudante (Abaixo do ensino superior)"><span>Estudante (Abaixo do ensino superior)</span></label>
+                    <label class="opt"><input type="checkbox" name="perfil[]" value="Estudante (Ensino Superior)"><span>Estudante (Ensino Superior)</span></label>
+                    <label class="opt"><input type="checkbox" name="perfil[]" value="Trabalhador (Área de informática)"><span>Trabalhador (Área de informática)</span></label>
+                    <label class="opt"><input type="checkbox" name="perfil[]" value="Trabalhador (Fora da área de Informática)"><span>Trabalhador (Fora da área de Informática)</span></label>
+                    <label class="opt"><input type="checkbox" name="perfil[]" value="Entusiasta de informática"><span>Entusiasta de informática</span></label>
+                    <label class="opt"><input type="checkbox" name="perfil[]" value="Outro" data-other="perfil_outro"><span>Outro</span></label>
+                    <input class="field other-field" type="text" id="perfil_outro" name="perfil_outro" maxlength="200" placeholder="Qual?" hidden aria-label="Outro: especifique">
+                </div>
+
+                <!-- 7. Ajudou -->
+                <div class="q" role="group" aria-labelledby="l-ajudou">
+                    <p class="q-label" id="l-ajudou">Considera que o curso lhe ajudou ou beneficiou?</p>
+                    <label class="opt"><input type="radio" name="ajudou" value="Sim"><span>Sim</span></label>
+                    <label class="opt"><input type="radio" name="ajudou" value="Não"><span>Não</span></label>
+                    <label class="opt"><input type="radio" name="ajudou" value="Não tenho a certeza"><span>Não tenho a certeza</span></label>
+                </div>
+
+                <!-- 8. Como encontrou -->
+                <div class="q" role="group" aria-labelledby="l-encontrou">
+                    <p class="q-label" id="l-encontrou">Como você encontrou o curso?</p>
+                    <label class="opt"><input type="radio" name="encontrou" value="Pesquisa e recomendação da Udemy"><span>Pesquisa e recomendação da Udemy</span></label>
+                    <label class="opt"><input type="radio" name="encontrou" value="Youtube"><span>Youtube</span></label>
+                    <label class="opt"><input type="radio" name="encontrou" value="Discord"><span>Discord</span></label>
+                    <label class="opt"><input type="radio" name="encontrou" value="Recomendação de alguém"><span>Recomendação de alguém</span></label>
+                    <label class="opt"><input type="radio" name="encontrou" value="Outro" data-other="encontrou_outro"><span>Outro</span></label>
+                    <input class="field other-field" type="text" id="encontrou_outro" name="encontrou_outro" maxlength="200" placeholder="Qual?" hidden aria-label="Outro: especifique">
+                </div>
+
+                <!-- 9. Melhorias -->
+                <div class="q">
+                    <label class="q-label" for="melhorar">O que gostaria de ver melhorado no curso?</label>
+                    <textarea class="field" id="melhorar" name="melhorar" maxlength="2000" placeholder="Resposta longa"></textarea>
+                </div>
+
+                <!-- 10. Discord -->
+                <div class="q" role="group" aria-labelledby="l-discord">
+                    <p class="q-label" id="l-discord">Você está no servidor do Discord?</p>
+                    <label class="opt"><input type="radio" name="discord" value="Sim"><span>Sim</span></label>
+                    <label class="opt"><input type="radio" name="discord" value="Não"><span>Não</span></label>
+                </div>
+
+                <p class="form-status" id="form-status" role="status" aria-live="polite" hidden></p>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn-primary" id="enviar">Enviar respostas <span class="arrow" aria-hidden="true">→</span></button>
+                </div>
+            </form>
+
+            <div class="form-success" id="form-success" hidden tabindex="-1">
+                <h2>Obrigado! 🎉</h2>
+                <p>A sua resposta foi enviada com sucesso. Ajuda mesmo a melhorar os cursos.</p>
+                <a href="../" class="btn-primary">Voltar ao site</a>
+            </div>
+
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>© 2026 Pedro Oliveira. Todos os direitos reservados.</p>
+            <a href="#top">Voltar ao topo ↑</a>
+        </div>
+    </footer>
+
+</body>
+
+</html>
